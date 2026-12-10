@@ -47,7 +47,7 @@
 
               <div class="info-item">
                 <div class="info-label">Total Revenue</div>
-                <div class="info-value">{{ currencySymbol }}{{ product.revenue.toLocaleString() }}</div>
+                <div class="info-value">{{ formatCurrencyAuto(product.revenue, currentCurrency) }}</div>
               </div>
 
               <div class="info-item">
@@ -86,14 +86,10 @@
 </template>
 
 <script setup>
-import { computed } from 'vue'
 import { useI18n } from '../composables/useI18n'
+import { formatCurrencyAuto } from '../utils/currencyAuto'
 
 const { currentCurrency } = useI18n()
-
-const currencySymbol = computed(() => {
-  return currentCurrency.value === 'JPY' ? '¥' : '$'
-})
 
 const props = defineProps({
   isOpen: {

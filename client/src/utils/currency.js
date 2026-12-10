@@ -1,6 +1,8 @@
 // Currency conversion utility
-// USD to JPY exchange rate (approximate)
-const USD_TO_JPY = 150
+// USD to JPY reference rate: 161.12, from open.er-api.com, last updated 2026-12-10 UTC.
+// Demo data is in USD; every displayed yen amount is computed as USD x this rate.
+// Update the rate and the date together when refreshing it.
+const USD_TO_JPY = 161.12
 
 export function formatCurrency(amount, currency = 'USD') {
   if (currency === 'JPY') {
