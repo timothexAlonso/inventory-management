@@ -175,6 +175,42 @@ export default {
     }
   },
 
+  // Reports
+  reports: {
+    title: 'パフォーマンスレポート',
+    description: '四半期ごとの業績指標と月次の推移を表示',
+    loading: 'レポートを読み込み中...',
+    loadFailed: 'レポートを読み込めませんでした。もう一度お試しください。',
+    quarterLabel: '{year}年 第{quarter}四半期',
+    monthYear: '{year}年{month}',
+    quarterly: {
+      title: '四半期別の業績',
+      quarter: '四半期',
+      totalOrders: '総注文数',
+      totalRevenue: '総収益',
+      avgOrderValue: '平均注文額',
+      fulfillmentRate: '充足率'
+    },
+    trend: {
+      title: '月別収益の推移'
+    },
+    mom: {
+      title: '前月比分析',
+      month: '月',
+      orders: '注文数',
+      revenue: '収益',
+      change: '変化',
+      growthRate: '成長率',
+      notApplicable: '該当なし'
+    },
+    summary: {
+      totalRevenue: '総収益（年初来）',
+      avgMonthlyRevenue: '月間平均収益',
+      totalOrders: '総注文数（年初来）',
+      bestQuarter: '最も好調な四半期'
+    }
+  },
+
   // Finance/Spending
   finance: {
     title: '財務ダッシュボード',
