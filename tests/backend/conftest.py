@@ -11,7 +11,7 @@ from fastapi.testclient import TestClient
 server_path = Path(__file__).parent.parent.parent / "server"
 sys.path.insert(0, str(server_path))
 
-from main import app
+from main import app, submitted_orders
 
 
 @pytest.fixture
@@ -19,6 +19,19 @@ def client():
     """Create a test client for the FastAPI application."""
     with TestClient(app) as test_client:
         yield test_client
+
+
+@pytest.fixture
+def reset_submitted_orders():
+    """Empty the in-memory restocking order list before and after a test.
+
+    Restocking POSTs mutate module-level state, so without this fixture one
+    test's submitted order would leak into another test's assertions. clear()
+    is used (not rebinding) so main.py keeps pointing at the same list object.
+    """
+    submitted_orders.clear()
+    yield
+    submitted_orders.clear()
 
 
 @pytest.fixture

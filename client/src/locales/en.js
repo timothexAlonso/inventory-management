@@ -6,6 +6,11 @@ export default {
     orders: 'Orders',
     finance: 'Finance',
     demandForecast: 'Demand Forecast',
+    restocking: 'Restocking',
+    reports: 'Reports',
+    primary: 'Primary navigation',
+    collapse: 'Collapse sidebar',
+    expand: 'Expand sidebar',
     companyName: 'Catalyst Components',
     subtitle: 'Inventory Management System'
   },
@@ -126,6 +131,47 @@ export default {
       status: 'Status',
       expectedDelivery: 'Expected Delivery',
       actualDelivery: 'Actual Delivery'
+    },
+    submitted: {
+      title: 'Submitted Orders',
+      description: 'Restocking orders sent to suppliers this session',
+      empty: 'No restocking orders submitted yet',
+      orderNumber: 'Order Number',
+      submitted: 'Submitted',
+      items: 'Items',
+      total: 'Total',
+      leadTime: 'Lead Time',
+      leadTimeDays: '{days} days',
+      expectedDelivery: 'Expected Delivery',
+      status: 'Status'
+    }
+  },
+
+  restocking: {
+    title: 'Restocking',
+    description: 'Set a budget to get restock recommendations from the demand forecast',
+    budget: 'Available budget',
+    recommendations: 'Recommended items',
+    noRecommendations: 'No items fit this budget',
+    selectedTotal: 'Selected total',
+    remaining: 'Remaining',
+    placeOrder: 'Place Order',
+    placing: 'Placing order...',
+    orderPlaced: 'Order {orderNumber} submitted. Expected delivery {date}.',
+    orderFailed: 'Could not place the order. Please try again.',
+    selectAtLeastOne: 'Select at least one item',
+    cappedByBudget: 'Quantity was reduced to stay within the budget',
+    table: {
+      select: 'Select',
+      sku: 'SKU',
+      item: 'Item',
+      category: 'Category',
+      onHand: 'On Hand',
+      forecast: 'Forecast',
+      gap: 'Gap',
+      quantity: 'Quantity',
+      unitCost: 'Unit Cost',
+      lineCost: 'Line Cost'
     }
   },
 
