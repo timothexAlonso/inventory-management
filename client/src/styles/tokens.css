@@ -1,0 +1,76 @@
+/*
+ * Design tokens for the SaaS layout.
+ * Every color, radius, shadow and layout width used by the shell and shared
+ * components should come from here so the look can be changed in one place.
+ */
+:root {
+  /* Slate scale (neutral) */
+  --slate-950: #020617;
+  --slate-900: #0f172a;
+  --slate-800: #1e293b;
+  --slate-700: #334155;
+  --slate-600: #475569;
+  --slate-500: #64748b;
+  --slate-400: #94a3b8;
+  --slate-300: #cbd5e1;
+  --slate-200: #e2e8f0;
+  --slate-100: #f1f5f9;
+  --slate-50: #f8fafc;
+  --white: #ffffff;
+
+  /* Accent (actions, active states on light surfaces) */
+  --accent: #2563eb;
+  --accent-soft: #eff6ff;
+  /* Lighter blue used on the dark sidebar, where #2563eb has poor contrast */
+  --accent-on-dark: #60a5fa;
+
+  /* Status colors: strong text plus soft background */
+  --success: #059669;
+  --success-soft: #d1fae5;
+  --success-text: #065f46;
+  --warning: #ea580c;
+  --warning-soft: #fed7aa;
+  --warning-text: #92400e;
+  --danger: #dc2626;
+  --danger-soft: #fecaca;
+  --danger-text: #991b1b;
+  --info-soft: #dbeafe;
+  --info-text: #1e40af;
+  --neutral-soft: #e0e7ff;
+  --neutral-text: #3730a3;
+
+  /* Text and surfaces */
+  --text: #1e293b;
+  --text-strong: #0f172a;
+  --text-muted: #64748b;
+  --surface: #ffffff;
+  --page-bg: #f8fafc;
+  --border: #e2e8f0;
+  --border-strong: #cbd5e1;
+
+  /* Shape and elevation */
+  --radius-sm: 6px;
+  --radius-md: 10px;
+  --radius-lg: 12px;
+  --shadow-card: 0 1px 2px rgba(15, 23, 42, 0.04), 0 1px 3px rgba(15, 23, 42, 0.06);
+  --shadow-card-hover: 0 6px 16px rgba(15, 23, 42, 0.08);
+  --shadow-pop: 0 12px 32px rgba(15, 23, 42, 0.16);
+
+  /* Layout */
+  --sidebar-w: 248px;
+  --sidebar-w-collapsed: 72px;
+  --topbar-h: 60px;
+  --content-max: 1600px;
+  --transition-layout: 220ms ease;
+
+  /* Typography */
+  --font-ui: 'Manrope', -apple-system, 'Segoe UI', 'Yu Gothic', 'Hiragino Sans', 'Noto Sans JP', sans-serif;
+  --font-mono: 'IBM Plex Mono', 'Cascadia Mono', Consolas, 'Courier New', monospace;
+}
+
+/* Honor reduced-motion: layout transitions become instant. */
+@media (prefers-reduced-motion: reduce) {
+  :root {
+    --transition-layout: 0ms;
+  }
+}

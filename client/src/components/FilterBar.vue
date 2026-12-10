@@ -102,16 +102,16 @@ export default {
 
 <style scoped>
 .filters-bar {
-  background: #f8fafc;
-  border-bottom: 1px solid #e2e8f0;
+  background: var(--slate-50);
+  border-bottom: 1px solid var(--border);
   padding: 0.75rem 0;
   position: sticky;
-  top: 70px;
+  top: var(--topbar-h);
   z-index: 90;
 }
 
 .filters-container {
-  max-width: 1600px;
+  max-width: var(--content-max);
   margin: 0 auto;
   padding: 0 2rem;
   display: flex;
@@ -121,44 +121,55 @@ export default {
 
 .filters-grid {
   display: flex;
+  flex-wrap: wrap; /* wrap groups onto extra rows instead of overflowing */
   align-items: center;
-  gap: 1rem;
+  gap: 0.5rem 1rem;
   flex: 1;
+  /* Flex items default to min-width:auto, so the nowrap row could never shrink
+     below its content width and pushed the reset button/page past the viewport. */
+  min-width: 0;
 }
 
 .filter-group {
   display: flex;
   align-items: center;
   gap: 0.5rem;
+  flex: 1 1 200px;
+  max-width: 280px;
+  min-width: 0; /* let the group (and its select) shrink inside narrow rows */
 }
 
 .filter-group label {
   font-size: 0.75rem;
   font-weight: 600;
-  color: #64748b;
+  color: var(--text-muted);
   white-space: nowrap;
 }
 
 .filter-select {
   padding: 0.4rem 0.75rem;
-  border: 1px solid #cbd5e1;
+  border: 1px solid var(--border-strong);
   border-radius: 6px;
   font-size: 0.813rem;
-  color: #0f172a;
-  background: white;
+  color: var(--text-strong);
+  background: var(--surface);
   cursor: pointer;
   transition: all 0.2s;
   font-weight: 500;
-  min-width: 140px;
+  /* Was a fixed min-width:140px, which forced overflow in narrow rows;
+     now fills the group and may shrink. */
+  flex: 1 1 0;
+  min-width: 0;
+  width: 100%;
 }
 
 .filter-select:hover {
-  border-color: #94a3b8;
+  border-color: var(--slate-400);
 }
 
 .filter-select:focus {
   outline: none;
-  border-color: #3b82f6;
+  border-color: var(--accent);
   box-shadow: 0 0 0 3px rgba(59, 130, 246, 0.1);
 }
 
@@ -167,19 +178,19 @@ export default {
   align-items: center;
   justify-content: center;
   padding: 0.4rem;
-  background: white;
-  border: 1px solid #e2e8f0;
+  background: var(--surface);
+  border: 1px solid var(--border);
   border-radius: 6px;
-  color: #64748b;
+  color: var(--text-muted);
   cursor: pointer;
   transition: all 0.2s;
   flex-shrink: 0;
 }
 
 .reset-filters-btn:hover:not(:disabled) {
-  background: #f8fafc;
-  border-color: #cbd5e1;
-  color: #0f172a;
+  background: var(--slate-50);
+  border-color: var(--border-strong);
+  color: var(--text-strong);
 }
 
 .reset-filters-btn:disabled {
@@ -190,5 +201,11 @@ export default {
 .reset-filters-btn svg {
   width: 18px;
   height: 18px;
+}
+
+@media (max-width: 767px) {
+  .filters-container {
+    padding: 0 1rem;
+  }
 }
 </style>

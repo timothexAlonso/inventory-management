@@ -75,6 +75,43 @@
         </div>
       </div>
     </div>
+
+    <!-- Independent of the sales-order filters and of the main loading state -->
+    <div class="card submitted-orders">
+      <div class="card-header">
+        <div>
+          <h3 class="card-title">{{ t('orders.submitted.title') }} ({{ submitted.length }})</h3>
+          <p class="submitted-desc">{{ t('orders.submitted.description') }}</p>
+        </div>
+      </div>
+      <div v-if="submittedLoading" class="loading">{{ t('common.loading') }}</div>
+      <div v-else-if="submittedError" class="error">{{ submittedError }}</div>
+      <div v-else-if="submitted.length === 0" class="submitted-empty">{{ t('orders.submitted.empty') }}</div>
+      <div v-else class="table-container">
+        <table>
+          <thead>
+            <tr>
+              <th>{{ t('orders.submitted.orderNumber') }}</th>
+              <th>{{ t('orders.submitted.submitted') }}</th>
+              <th>{{ t('orders.submitted.items') }}</th>
+              <th>{{ t('orders.submitted.total') }}</th>
+              <th>{{ t('orders.submitted.leadTime') }}</th>
+              <th>{{ t('orders.submitted.expectedDelivery') }}</th>
+            </tr>
+          </thead>
+          <tbody>
+            <tr v-for="o in submitted" :key="o.id">
+              <td><strong>{{ o.order_number }}</strong></td>
+              <td>{{ formatDate(o.created_date) }}</td>
+              <td>{{ o.lines.length }}</td>
+              <td><strong>{{ formatMoney(o.total_cost) }}</strong></td>
+              <td><span class="badge info lead-time">{{ t('orders.submitted.leadTimeDays', { days: o.lead_time_days }) }}</span></td>
+              <td>{{ formatDate(o.expected_delivery) }}</td>
+            </tr>
+          </tbody>
+        </table>
+      </div>
+    </div>
   </div>
 </template>
 
@@ -153,9 +190,43 @@ export default {
       })
     }
 
-    onMounted(loadOrders)
+    // Submitted restocking orders: separate state, not affected by the filter bar
+    const submitted = ref([])
+    const submittedLoading = ref(true)
+    const submittedError = ref(null)
+
+    const loadSubmitted = async () => {
+      try {
+        submittedLoading.value = true
+        submittedError.value = null
+        const res = await api.getSubmittedRestockOrders()
+        submitted.value = Array.isArray(res) ? res : []
+      } catch (err) {
+        submittedError.value = 'Failed to load submitted orders: ' + err.message
+      } finally {
+        submittedLoading.value = false
+      }
+    }
+
+    const formatMoney = (value) => {
+      const { currentLocale } = useI18n()
+      return new Intl.NumberFormat(currentLocale.value === 'ja' ? 'ja-JP' : 'en-US', {
+        style: 'currency',
+        currency: currentCurrency.value,
+        maximumFractionDigits: 0
+      }).format(Number(value) || 0)
+    }
+
+    onMounted(() => {
+      loadOrders()
+      loadSubmitted()
+    })
 
     return {
+      submitted,
+      submittedLoading,
+      submittedError,
+      formatMoney,
       t,
       loading,
       error,
@@ -172,6 +243,26 @@ export default {
 </script>
 
 <style scoped>
+.submitted-orders {
+  margin-top: 1.5rem;
+}
+
+.submitted-desc {
+  margin: 0.25rem 0 0;
+  font-size: 0.875rem;
+  color: var(--text-muted);
+}
+
+.submitted-empty {
+  padding: 2rem;
+  text-align: center;
+  color: var(--text-muted);
+}
+
+.lead-time {
+  font-weight: 700;
+}
+
 /* Fixed table layout to prevent column shifting */
 .orders-table {
   table-layout: fixed;
@@ -210,7 +301,7 @@ export default {
 
 .items-summary {
   cursor: pointer;
-  color: #3b82f6;
+  color: var(--accent);
   font-weight: 500;
   list-style: none;
   user-select: none;
@@ -234,7 +325,7 @@ export default {
 }
 
 .items-summary:hover {
-  color: #2563eb;
+  color: var(--accent);
   text-decoration: underline;
 }
 
@@ -244,10 +335,10 @@ export default {
   top: 100%;
   left: 0;
   margin-top: 0.5rem;
-  background: white;
-  border: 1px solid #e2e8f0;
-  border-radius: 8px;
-  box-shadow: 0 4px 6px -1px rgba(0, 0, 0, 0.1), 0 2px 4px -1px rgba(0, 0, 0, 0.06);
+  background: var(--surface);
+  border: 1px solid var(--border);
+  border-radius: var(--radius-md);
+  box-shadow: var(--shadow-pop);
   padding: 0.75rem;
   z-index: 10;
   min-width: 300px;
@@ -259,7 +350,7 @@ export default {
   flex-direction: column;
   gap: 0.25rem;
   padding: 0.5rem;
-  border-bottom: 1px solid #f1f5f9;
+  border-bottom: 1px solid var(--slate-100);
 }
 
 .item-entry:last-child {
@@ -269,11 +360,11 @@ export default {
 .item-name {
   font-size: 0.875rem;
   font-weight: 500;
-  color: #0f172a;
+  color: var(--text-strong);
 }
 
 .item-meta {
   font-size: 0.813rem;
-  color: #64748b;
+  color: var(--text-muted);
 }
 </style>
